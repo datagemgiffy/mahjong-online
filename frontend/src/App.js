@@ -66,10 +66,10 @@ const LandingPage = () => {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-8 noise-overlay">
       <div className="max-w-lg w-full text-center animate-stagger">
-        <h1 className="text-5xl md:text-6xl font-bold mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+        <h1 className="text-5xl md:text-6xl font-semibold mb-4 text-stone-800" style={{ fontFamily: 'Playfair Display, serif' }}>
           Mahjong Zen
         </h1>
-        <p className="text-lg text-neutral-600 mb-12" style={{ fontFamily: 'Manrope, sans-serif' }}>
+        <p className="text-lg text-stone-500 mb-12" style={{ fontFamily: 'Manrope, sans-serif' }}>
           Play classic Mahjong with friends online. No login required.
         </p>
         
@@ -96,8 +96,12 @@ const LandingPage = () => {
           </Button>
         </div>
         
-        <p className="mt-12 text-sm text-neutral-500">
+        <p className="mt-12 text-sm text-stone-400">
           4 game variants • 2-4 players • Real-time chat
+        </p>
+        
+        <p className="mt-8 text-xs text-stone-400">
+          Created by <span className="font-medium text-stone-500">Mihir Raghavan</span>
         </p>
       </div>
     </div>
@@ -147,20 +151,20 @@ const CreateRoomPage = () => {
         <button
           data-testid="back-btn"
           onClick={() => navigate('/')}
-          className="flex items-center gap-2 text-neutral-600 hover:text-neutral-900 mb-8 transition-colors"
+          className="flex items-center gap-2 text-stone-500 hover:text-stone-700 mb-8 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Back
         </button>
 
-        <h1 className="text-4xl font-bold mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+        <h1 className="text-4xl font-semibold mb-2 text-stone-800" style={{ fontFamily: 'Playfair Display, serif' }}>
           Create Room
         </h1>
-        <p className="text-neutral-600 mb-8">Set up your Mahjong game</p>
+        <p className="text-stone-500 mb-8">Set up your Mahjong game</p>
 
         <div className="card space-y-6">
           <div>
-            <label className="block text-sm font-medium mb-2">Your Name</label>
+            <label className="block text-sm font-medium mb-2 text-stone-600">Your Name</label>
             <Input
               data-testid="host-name-input"
               value={hostName}
@@ -172,7 +176,7 @@ const CreateRoomPage = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-2">Game Variant</label>
+            <label className="block text-sm font-medium mb-2 text-stone-600">Game Variant</label>
             <Select value={variant} onValueChange={setVariant}>
               <SelectTrigger data-testid="variant-select" className="input-field">
                 <SelectValue />
@@ -187,7 +191,7 @@ const CreateRoomPage = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-2">Max Players</label>
+            <label className="block text-sm font-medium mb-2 text-stone-600">Max Players</label>
             <Select value={maxPlayers} onValueChange={setMaxPlayers}>
               <SelectTrigger data-testid="players-select" className="input-field">
                 <SelectValue />
@@ -263,20 +267,20 @@ const JoinRoomPage = () => {
         <button
           data-testid="back-btn"
           onClick={() => navigate('/')}
-          className="flex items-center gap-2 text-neutral-600 hover:text-neutral-900 mb-8 transition-colors"
+          className="flex items-center gap-2 text-stone-500 hover:text-stone-700 mb-8 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           Back
         </button>
 
-        <h1 className="text-4xl font-bold mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+        <h1 className="text-4xl font-semibold mb-2 text-stone-800" style={{ fontFamily: 'Playfair Display, serif' }}>
           Join Room
         </h1>
-        <p className="text-neutral-600 mb-8">Enter the room code to join a game</p>
+        <p className="text-stone-500 mb-8">Enter the room code to join a game</p>
 
         <div className="card space-y-6">
           <div>
-            <label className="block text-sm font-medium mb-2">Room Code</label>
+            <label className="block text-sm font-medium mb-2 text-stone-600">Room Code</label>
             <Input
               data-testid="room-code-input"
               value={roomCode}
@@ -289,7 +293,7 @@ const JoinRoomPage = () => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-2">Your Name</label>
+            <label className="block text-sm font-medium mb-2 text-stone-600">Your Name</label>
             <Input
               data-testid="player-name-input"
               value={playerName}
@@ -437,15 +441,15 @@ const LobbyPage = () => {
             <button
               data-testid="back-to-home-btn"
               onClick={() => navigate('/')}
-              className="flex items-center gap-2 text-neutral-600 hover:text-neutral-900 mb-4 transition-colors"
+              className="flex items-center gap-2 text-stone-500 hover:text-stone-700 mb-4 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               Leave Room
             </button>
-            <h1 className="text-3xl md:text-4xl font-bold" style={{ fontFamily: 'Playfair Display, serif' }}>
+            <h1 className="text-3xl md:text-4xl font-semibold text-stone-800" style={{ fontFamily: 'Playfair Display, serif' }}>
               Game Lobby
             </h1>
-            <p className="text-neutral-600 mt-1">
+            <p className="text-stone-500 mt-1">
               {gameState?.variant ? VARIANT_NAMES[gameState.variant] : 'Loading...'} • 
               {gameState?.max_players || 4} Players Max
             </p>
@@ -473,8 +477,8 @@ const LobbyPage = () => {
           <div className="lg:col-span-2">
             <div className="card">
               <div className="flex items-center gap-2 mb-6">
-                <Users className="w-5 h-5 text-neutral-600" />
-                <h2 className="text-xl font-semibold" style={{ fontFamily: 'Playfair Display, serif' }}>
+                <Users className="w-5 h-5 text-stone-500" />
+                <h2 className="text-xl font-semibold text-stone-800" style={{ fontFamily: 'Playfair Display, serif' }}>
                   Players ({players.length}/{gameState?.max_players || 4})
                 </h2>
               </div>
@@ -491,11 +495,11 @@ const LobbyPage = () => {
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold">{player.name}</span>
+                        <span className="font-semibold text-stone-800">{player.name}</span>
                         {index === 0 && <Crown className="w-4 h-4 text-amber-500" />}
                         {player.id === playerId && <span className="text-xs text-emerald-600">(You)</span>}
                       </div>
-                      <span className="text-sm text-neutral-500">
+                      <span className="text-sm text-stone-500">
                         {player.seat_wind ? player.seat_wind.charAt(0).toUpperCase() + player.seat_wind.slice(1) + ' Wind' : 'Waiting...'}
                       </span>
                     </div>
@@ -505,8 +509,8 @@ const LobbyPage = () => {
                 {/* Empty slots */}
                 {Array.from({ length: (gameState?.max_players || 4) - players.length }).map((_, i) => (
                   <div key={`empty-${i}`} className="player-card opacity-50 border-dashed">
-                    <div className="player-avatar bg-neutral-300">?</div>
-                    <span className="text-neutral-500">Waiting for player...</span>
+                    <div className="player-avatar bg-stone-300">?</div>
+                    <span className="text-stone-500">Waiting for player...</span>
                   </div>
                 ))}
               </div>
@@ -524,7 +528,7 @@ const LobbyPage = () => {
               )}
 
               {!isHost && (
-                <div className="text-center text-neutral-600 py-4">
+                <div className="text-center text-stone-500 py-4">
                   Waiting for host to start the game...
                 </div>
               )}
@@ -535,11 +539,11 @@ const LobbyPage = () => {
           <div className="lg:col-span-1">
             <div className="card h-[400px] lg:h-[500px] flex flex-col">
               <div className="flex items-center gap-2 mb-4">
-                <MessageCircle className="w-5 h-5 text-neutral-600" />
-                <h2 className="text-xl font-semibold" style={{ fontFamily: 'Playfair Display, serif' }}>
+                <MessageCircle className="w-5 h-5 text-stone-500" />
+                <h2 className="text-xl font-semibold text-stone-800" style={{ fontFamily: 'Playfair Display, serif' }}>
                   Chat
                 </h2>
-                <span className={`w-2 h-2 rounded-full ${connected ? 'bg-emerald-500' : 'bg-red-500'}`} />
+                <span className={`w-2 h-2 rounded-full ${connected ? 'bg-emerald-500' : 'bg-red-400'}`} />
               </div>
 
               <ScrollArea className="flex-1 pr-4">
@@ -573,7 +577,7 @@ const LobbyPage = () => {
                   data-testid="send-chat-btn"
                   onClick={sendChat}
                   size="icon"
-                  className="rounded-full bg-emerald-800 hover:bg-emerald-700"
+                  className="rounded-full bg-emerald-700 hover:bg-emerald-600"
                 >
                   <Send className="w-4 h-4" />
                 </Button>
