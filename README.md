@@ -1,4 +1,4 @@
-# Mahjong Zen - Multiplayer Online Mahjong
+# Mahjong Online - Multiplayer Online Mahjong
 
 A real-time multiplayer Mahjong game with chat functionality. No login required.
 
@@ -15,6 +15,10 @@ A real-time multiplayer Mahjong game with chat functionality. No login required.
 - **Frontend**: React with Tailwind CSS
 - **Backend**: FastAPI with WebSocket support
 - **Database**: MongoDB
+
+## Created By
+
+Mihir Raghavan
 
 ## Render Deployment Instructions
 
@@ -34,7 +38,7 @@ A real-time multiplayer Mahjong game with chat functionality. No login required.
 1. Create a new **Web Service** on Render
 2. Connect your GitHub repository
 3. Configure the service:
-   - **Name**: `mahjong-zen-backend`
+   - **Name**: `mahjong-online-backend`
    - **Root Directory**: `backend`
    - **Environment**: `Python 3`
    - **Build Command**: `pip install -r requirements.txt`
@@ -42,7 +46,7 @@ A real-time multiplayer Mahjong game with chat functionality. No login required.
 
 4. Add Environment Variables:
    - `MONGO_URL`: Your MongoDB Atlas connection string
-   - `DB_NAME`: `mahjong_zen`
+   - `DB_NAME`: `mahjong_online`
    - `CORS_ORIGINS`: `*` (or your frontend URL for production)
 
 5. Click **Create Web Service**
@@ -52,26 +56,15 @@ A real-time multiplayer Mahjong game with chat functionality. No login required.
 1. Create a new **Static Site** on Render
 2. Connect your GitHub repository
 3. Configure the site:
-   - **Name**: `mahjong-zen-frontend`
+   - **Name**: `mahjong-online-frontend`
    - **Root Directory**: `frontend`
    - **Build Command**: `yarn install && yarn build`
    - **Publish Directory**: `build`
 
 4. Add Environment Variables:
-   - `REACT_APP_BACKEND_URL`: Your backend Render URL (e.g., `https://mahjong-zen-backend.onrender.com`)
+   - `REACT_APP_BACKEND_URL`: Your backend Render URL (e.g., `https://mahjong-online-backend.onrender.com`)
 
 5. Click **Create Static Site**
-
-### Step 4: Configure WebSocket Support
-
-Render supports WebSocket connections out of the box. No additional configuration needed.
-
-### Step 5: Update CORS (Optional)
-
-For production, update the `CORS_ORIGINS` environment variable on your backend to only allow your frontend URL:
-```
-CORS_ORIGINS=https://mahjong-zen-frontend.onrender.com
-```
 
 ## Local Development
 
@@ -95,20 +88,6 @@ yarn start
 - `POST /api/rooms/join` - Join an existing room
 - `GET /api/rooms/{room_code}` - Get room info
 - `WS /api/ws/{room_code}/{player_id}` - WebSocket connection for real-time gameplay
-
-## Game Rules
-
-### Simplified/Casual
-Basic Mahjong rules focusing on completing a hand of 14 tiles with melds and pairs.
-
-### Riichi (Japanese)
-Traditional Japanese rules with riichi declarations and dora tiles.
-
-### Hong Kong Style
-Fast-paced variant with flower tiles and scoring multipliers.
-
-### American Mahjong
-Uses Charleston passing and special hand patterns.
 
 ## License
 

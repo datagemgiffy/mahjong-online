@@ -335,7 +335,7 @@ class RoomInfoResponse(BaseModel):
 
 @api_router.get("/")
 async def root():
-    return {"message": "Mahjong Zen API"}
+    return {"message": "Mahjong Online API"}
 
 @api_router.post("/rooms/create", response_model=CreateRoomResponse)
 async def create_room(request: CreateRoomRequest):

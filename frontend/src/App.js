@@ -67,7 +67,7 @@ const LandingPage = () => {
     <div className="min-h-screen flex flex-col items-center justify-center p-8 noise-overlay">
       <div className="max-w-lg w-full text-center animate-stagger">
         <h1 className="text-5xl md:text-6xl font-semibold mb-4 text-stone-800" style={{ fontFamily: 'Playfair Display, serif' }}>
-          Mahjong Zen
+          Mahjong Online
         </h1>
         <p className="text-lg text-stone-500 mb-12" style={{ fontFamily: 'Manrope, sans-serif' }}>
           Play classic Mahjong with friends online. No login required.
