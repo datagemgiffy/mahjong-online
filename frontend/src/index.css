@@ -6,45 +6,48 @@
 
 /* ============== CSS VARIABLES ============== */
 :root {
-  --bg-default: #F5F5F0;
-  --bg-paper: #FAFAF9;
-  --bg-dark: #1C1917;
-  --primary: #064E3B;
-  --primary-hover: #065F46;
+  --bg-default: #FAF9F7;
+  --bg-paper: #FFFFFF;
+  --bg-dark: #2D3748;
+  --primary: #2D6A4F;
+  --primary-hover: #40916C;
   --primary-foreground: #FFFFFF;
-  --secondary: #78350F;
-  --accent: #C2410C;
-  --neutral-100: #F5F5F4;
-  --neutral-200: #E7E5E4;
-  --neutral-800: #292524;
-  --neutral-900: #1C1917;
-  --game-table: #064E3B;
+  --secondary: #8B5A2B;
+  --accent: #D4A574;
+  --neutral-100: #F7F6F3;
+  --neutral-200: #E8E6E1;
+  --neutral-300: #D4D1C9;
+  --neutral-500: #9C9A94;
+  --neutral-600: #6B6963;
+  --neutral-800: #3D3B37;
+  --neutral-900: #2D2B27;
+  --game-table: #2D6A4F;
   --tile-face: #FFFFFF;
-  --tile-back: #047857;
+  --tile-back: #40916C;
   
   --font-heading: 'Playfair Display', serif;
   --font-body: 'Manrope', sans-serif;
   
-  --background: 40 20% 96%;
-  --foreground: 20 14% 10%;
-  --card: 40 20% 98%;
-  --card-foreground: 20 14% 10%;
-  --popover: 40 20% 98%;
-  --popover-foreground: 20 14% 10%;
-  --primary: 160 90% 16%;
+  --background: 40 20% 98%;
+  --foreground: 30 10% 20%;
+  --card: 0 0% 100%;
+  --card-foreground: 30 10% 20%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 30 10% 20%;
+  --primary: 153 43% 30%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 28 82% 27%;
+  --secondary: 30 52% 36%;
   --secondary-foreground: 0 0% 100%;
-  --muted: 40 10% 90%;
-  --muted-foreground: 20 10% 40%;
-  --accent: 20 85% 40%;
-  --accent-foreground: 0 0% 100%;
-  --destructive: 0 84% 60%;
+  --muted: 40 15% 94%;
+  --muted-foreground: 30 10% 45%;
+  --accent: 30 50% 65%;
+  --accent-foreground: 30 10% 20%;
+  --destructive: 0 70% 55%;
   --destructive-foreground: 0 0% 100%;
-  --border: 40 10% 85%;
-  --input: 40 10% 85%;
-  --ring: 160 90% 16%;
-  --radius: 0.5rem;
+  --border: 40 15% 88%;
+  --input: 40 15% 88%;
+  --ring: 153 43% 30%;
+  --radius: 1rem;
 }
 
 /* ============== BASE STYLES ============== */
@@ -56,16 +59,22 @@ body {
   margin: 0;
   font-family: var(--font-body);
   background-color: var(--bg-default);
-  color: var(--neutral-900);
+  color: var(--neutral-800);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
+  line-height: 1.6;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  letter-spacing: -0.02em;
-  color: var(--neutral-900);
+  letter-spacing: -0.01em;
+  color: var(--neutral-800);
+  font-weight: 600;
+}
+
+p, span, label {
+  color: var(--neutral-600);
 }
 
 /* ============== NOISE TEXTURE OVERLAY ============== */
@@ -131,42 +140,48 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ============== MAHJONG TILE STYLES ============== */
 .mahjong-tile {
-  width: 44px;
-  height: 60px;
-  background: linear-gradient(145deg, #FFFFFF 0%, #F5F5F5 100%);
-  border-radius: 4px;
+  width: 46px;
+  height: 62px;
+  background: linear-gradient(145deg, #FFFFFF 0%, #FAFAF8 100%);
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 14px;
-  color: var(--neutral-900);
+  color: var(--neutral-800);
   cursor: pointer;
   position: relative;
   transform-style: preserve-3d;
-  transition: transform 0.2s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
   box-shadow: 
-    1px 2px 4px rgba(0, 0, 0, 0.15),
-    0 4px 0 #E5E5E5,
-    0 5px 2px rgba(0, 0, 0, 0.1);
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 4px 0 #E8E6E1,
+    0 6px 4px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.04);
 }
 
 .mahjong-tile:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.12),
+    0 4px 0 #E8E6E1,
+    0 8px 6px rgba(0, 0, 0, 0.08);
 }
 
 .mahjong-tile.selected {
-  transform: translateY(-8px);
+  transform: translateY(-10px);
   box-shadow: 
-    1px 2px 8px rgba(6, 78, 59, 0.4),
-    0 4px 0 #065F46,
-    0 5px 2px rgba(0, 0, 0, 0.2);
+    0 6px 20px rgba(45, 106, 79, 0.3),
+    0 4px 0 #40916C,
+    0 8px 8px rgba(0, 0, 0, 0.12);
 }
 
 .mahjong-tile.back {
-  background: linear-gradient(145deg, #059669 0%, #047857 100%);
+  background: linear-gradient(145deg, #52B788 0%, #40916C 100%);
   color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .mahjong-tile.back::after {
@@ -174,8 +189,8 @@ h1, h2, h3, h4, h5, h6 {
   position: absolute;
   width: 30px;
   height: 40px;
-  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-  border-radius: 2px;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+  border-radius: 6px;
 }
 
 /* Tile suit colors */
@@ -189,7 +204,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ============== GAME TABLE ============== */
 .game-table {
-  background: linear-gradient(135deg, #064E3B 0%, #065F46 50%, #047857 100%);
+  background: linear-gradient(135deg, #2D6A4F 0%, #40916C 50%, #52B788 100%);
   position: relative;
   overflow: hidden;
 }
@@ -202,8 +217,8 @@ h1, h2, h3, h4, h5, h6 {
   right: 0;
   bottom: 0;
   background-image: 
-    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.05) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(0,0,0,0.1) 0%, transparent 50%);
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(0,0,0,0.08) 0%, transparent 50%);
   pointer-events: none;
 }
 
@@ -211,43 +226,48 @@ h1, h2, h3, h4, h5, h6 {
 .btn-primary {
   background-color: var(--primary);
   color: var(--primary-foreground);
-  padding: 12px 32px;
+  padding: 14px 36px;
   border-radius: 9999px;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 16px;
   border: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  transition: background-color 0.25s ease, transform 0.15s ease, box-shadow 0.25s ease;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 14px rgba(45, 106, 79, 0.25);
 }
 
 .btn-primary:hover {
   background-color: var(--primary-hover);
+  box-shadow: 0 6px 20px rgba(45, 106, 79, 0.35);
+  transform: translateY(-1px);
 }
 
 .btn-primary:active {
-  transform: scale(0.98);
+  transform: scale(0.98) translateY(0);
 }
 
 .btn-secondary {
   background-color: transparent;
   color: var(--primary);
-  padding: 12px 32px;
+  padding: 14px 36px;
   border-radius: 9999px;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 16px;
-  border: 2px solid var(--primary);
+  border: 2px solid var(--neutral-300);
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease, border-color 0.25s ease;
 }
 
 .btn-secondary:hover {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
+  background-color: var(--neutral-100);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .btn-secondary:active {
@@ -258,36 +278,38 @@ h1, h2, h3, h4, h5, h6 {
 .card {
   background: var(--bg-paper);
   border: 1px solid var(--neutral-200);
-  border-radius: 1rem;
-  padding: 24px;
-  transition: border-color 0.3s ease;
+  border-radius: 1.5rem;
+  padding: 28px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
 }
 
 .card:hover {
-  border-color: #A8A29E;
+  border-color: var(--neutral-300);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
 /* ============== INPUT STYLES ============== */
 .input-field {
   width: 100%;
-  padding: 14px 18px;
+  padding: 16px 20px;
   font-family: var(--font-body);
   font-size: 16px;
   border: 2px solid var(--neutral-200);
-  border-radius: 12px;
+  border-radius: 1rem;
   background: var(--bg-paper);
-  color: var(--neutral-900);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  color: var(--neutral-800);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .input-field:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.1);
+  box-shadow: 0 0 0 4px rgba(45, 106, 79, 0.1);
 }
 
 .input-field::placeholder {
-  color: #A8A29E;
+  color: var(--neutral-500);
 }
 
 /* ============== CHAT STYLES ============== */
@@ -296,80 +318,82 @@ h1, h2, h3, h4, h5, h6 {
   flex-direction: column;
   height: 100%;
   background: var(--bg-paper);
-  border-radius: 12px;
+  border-radius: 1.25rem;
   overflow: hidden;
 }
 
 .chat-messages {
   flex: 1;
   overflow-y: auto;
-  padding: 16px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
 }
 
 .chat-message {
-  padding: 8px 12px;
-  border-radius: 12px;
+  padding: 10px 16px;
+  border-radius: 1.25rem;
   max-width: 80%;
   animation: fadeInUp 0.3s ease-out;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .chat-message.own {
   background: var(--primary);
   color: white;
   align-self: flex-end;
-  border-bottom-right-radius: 4px;
+  border-bottom-right-radius: 6px;
 }
 
 .chat-message.other {
   background: var(--neutral-100);
-  color: var(--neutral-900);
+  color: var(--neutral-800);
   align-self: flex-start;
-  border-bottom-left-radius: 4px;
+  border-bottom-left-radius: 6px;
 }
 
 .chat-message .sender {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  margin-bottom: 2px;
-  opacity: 0.8;
+  margin-bottom: 3px;
+  opacity: 0.75;
 }
 
 .chat-input-container {
-  padding: 12px;
+  padding: 14px;
   border-top: 1px solid var(--neutral-200);
   display: flex;
-  gap: 8px;
+  gap: 10px;
 }
 
 /* ============== PLAYER CARD ============== */
 .player-card {
   background: var(--bg-paper);
   border: 2px solid var(--neutral-200);
-  border-radius: 12px;
-  padding: 16px;
+  border-radius: 1.25rem;
+  padding: 18px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  transition: border-color 0.3s ease, transform 0.2s ease;
+  gap: 14px;
+  transition: border-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
 }
 
 .player-card.active {
   border-color: var(--primary);
-  box-shadow: 0 0 20px rgba(6, 78, 59, 0.2);
+  box-shadow: 0 4px 20px rgba(45, 106, 79, 0.15);
 }
 
 .player-card.host {
-  background: linear-gradient(135deg, var(--bg-paper) 0%, rgba(6, 78, 59, 0.05) 100%);
+  background: linear-gradient(135deg, var(--bg-paper) 0%, rgba(45, 106, 79, 0.04) 100%);
 }
 
 .player-avatar {
-  width: 48px;
-  height: 48px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
-  background: var(--primary);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
   color: white;
   display: flex;
   align-items: center;
@@ -377,6 +401,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 20px;
+  box-shadow: 0 2px 8px rgba(45, 106, 79, 0.25);
 }
 
 /* ============== ROOM CODE DISPLAY ============== */
@@ -386,10 +411,11 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   letter-spacing: 8px;
   color: var(--primary);
-  background: var(--neutral-100);
-  padding: 16px 32px;
-  border-radius: 12px;
+  background: linear-gradient(135deg, var(--neutral-100) 0%, var(--neutral-200) 100%);
+  padding: 18px 36px;
+  border-radius: 1rem;
   display: inline-block;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04);
 }
 
 /* ============== SCROLLBAR ============== */
